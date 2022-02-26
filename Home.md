@@ -1,5 +1,3 @@
-Welcome to the react wiki!
-
 ## Create a React App
 * Use the command `npx create-react-app hello-world`
 * npx is a package runner that gets downloaded along with npm.
@@ -8,7 +6,7 @@ Welcome to the react wiki!
     * Second use the command `create-react-app <project-name>`
 
 ## Simple Update
-Go to App.js and edit the paragraph `<p>Hello World</p>`
+Go to `App.js` and edit the paragraph `<p>Hello World</p>`
 
 ## Running the application
 * Use the command `npm start` 
