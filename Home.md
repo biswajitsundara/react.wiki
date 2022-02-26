@@ -1,4 +1,5 @@
 ## Create a React App
+The best way to create a react app is using the [create-react-app](https://github.com/facebook/create-react-app) command
 * Use the command `npx create-react-app hello-world`
 * npx is a package runner that gets downloaded along with npm.
 * If we want to create using npm then follow below two steps:
