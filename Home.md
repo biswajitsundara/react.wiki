@@ -12,3 +12,7 @@ Go to `App.js` and edit the paragraph `<p>Hello World</p>`
 * Use the command `npm start` 
 * we will see the app `http://localhost:3000/`
 
+## Extensions
+These are not specific to react and not mandatory however these VS code extensions will help
+* Prettier (Preferences -> Settings -> Default formatter -> Set Prettier)
+* Material Icon Theme 
