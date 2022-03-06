@@ -18,8 +18,24 @@ React is a `JavaScript library` created by Facebook
 * JSX = HTML code inside JS
 * JSX means Java Script XML
 * In the browser -> Go to developer tools -> Source tab -> check static/js folder
-main.js (you will see transformed code)
+* main.js (you will see transformed code)
 
 ## Imperative vs Declarative
 * In imperative approach we give each and every instruction to the DOM
 * Vanilla javascript is an imperative approach.
+
+<pre>
+&lt;html&gt;
+   &lt;body id="root"&gt;
+       &lt;script&gt;
+            const para = document.createElement('p');
+            para.textContent = 'This is visible';
+            document.getElementById('root').append(para);
+       &lt;/script&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+* But in react, it will be declarative approach
+* We need to specify what do we want on the screen
+* And react will generate the instructions.
