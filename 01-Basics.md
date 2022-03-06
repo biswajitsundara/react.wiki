@@ -19,3 +19,7 @@ React is a `JavaScript library` created by Facebook
 * JSX means Java Script XML
 * In the browser -> Go to developer tools -> Source tab -> check static/js folder
 main.js (you will see transformed code)
+
+## Imperative vs Declarative
+* In imperative approach we give each and every instruction to the DOM
+* Vanilla javascript is an imperative approach.
