@@ -27,4 +27,4 @@ import ExpenseItem from './components/ExpenseItem';
 Real time the components will return a block of codes containing multiple HTML elements.
 * In react there's a rule, components must return only one root element.
 * This is correct  `return <h1>Hello World>`
-* This is incorrect `return return <h2>Hello</h2><p>Greet</p>`
+* This is incorrect `return <h2>Hello</h2><p>Greet</p>`
