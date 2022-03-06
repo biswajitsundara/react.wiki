@@ -18,7 +18,13 @@ export default ExpenseItem;
 import ExpenseItem from './components/ExpenseItem'; 
 <pre>
 &lt;div>
-      &lt;h2>Hello World&lt;/h2>
-      &lt;ExpenseItem>&lt;/ExpenseItem>
-&lt;/div>
-/pre>
+      &lt;h2>Hello World&lt;/h2&gt;
+      &lt;ExpenseItem>&lt;/ExpenseItem&gt;
+&lt;/div&gt;
+</pre>
+
+## Returning multiple elements from components
+Real time the components will return a block of codes containing multiple HTML elements.
+* In react there's a rule, components must return only one root element.
+* This is correct  `return <h1>Hello World>`
+* This is incorrect `return return <h2>Hello</h2><p>Greet</p>`
