@@ -5,7 +5,10 @@ A component in react is just a java script function
 * During run time the small case tags are considered as built in tags
 * The pascal case tags are considered as custom component tags E.g `<ExpenseItem>`
 
-## ExpenseItem.js
+
+## Creating the component
+Create a folder named `components` and under that create the component java script file.
+#### ExpenseItem.js
 <pre>
 function ExpenseItem(){
     return &lt;h2&gt;Expense Item&lt;/h2&gt;
@@ -14,7 +17,7 @@ function ExpenseItem(){
 export default ExpenseItem;
 </pre>
 
-## App.js
+#### App.js
 import ExpenseItem from './components/ExpenseItem'; 
 <pre>
 &lt;div>
@@ -39,4 +42,35 @@ return (
       &lt;/div&gt;
     &lt;/div&gt;
   );
+</pre>
+
+## Formatting the component
+We can add stylings, data in our component
+* Create a CSS file and in the component java script file import the same.
+* Then use the class names from the css files to apply the stylings
+* Please note in react `class` attribute is not used instead we should use `className`
+* We can use any java script expression within `{expression}` inside our component
+* The expression can be 1+1, Math.Random() or any variable name, it will output the evaluated data.
+
+<pre>
+import './ExpenseItem.css'
+
+function ExpenseItem() {
+
+    const expenseDate = new Date(2021, 2, 8);
+    const expenseTitle = 'Car Insurance';
+    const expenseAmount = 294.67;
+
+  return (
+    &lt;div className='expense-item'&gt;
+      &lt;div&gt;{expenseDate.toISOString()}&lt;/div&gt;
+      &lt;div className='expense-item__description'&gt;
+        &lt;h2&gt;{expenseTitle}&lt;/h2&gt;
+        &lt;div className='expense-item__price'&gt;{expenseAmount}&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default ExpenseItem;
 </pre>
