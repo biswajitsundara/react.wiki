@@ -1,4 +1,6 @@
-Often we will come across repeated components like we want to display our data in form of a list, table row, card deck etc. So we need to iterate over the data and create component dynamically.
+Often we will come across repeated components 
+* Like we want to display our data in form of a list, table row, card deck etc. 
+* So we need to iterate over the data and create component dynamically.
 
 
 ## The data
@@ -48,7 +50,8 @@ const citiesList = citiesData.map((city) =&gt; &lt;li&gt;{city.name}&lt;/li&gt;)
 return &lt;ul&gt;{citiesList}&lt;/ul&gt;;
 
 We can also place the map method directly between the `ul` tags
-However if you check the console, you will see errors. React will complain all child elements should have unique keys.
+However if you check the console, you will see errors. 
+React will complain all child elements should have unique keys.
 
 //Adding the keys
 const citiesList = citiesData.map((city) =&gt; &lt;li key={city.id}&gt;{city.name}&lt;/li&gt;);
@@ -63,7 +66,7 @@ Here we have good reasons to split the components. Let's have the list item in a
 //CityItem.js
 export const CityItem = ({city}) =&gt;{
     return (
-        &lt;ul key={city.id}&gt;
+        &lt;ul&gt;
          &lt;li&gt;Name: {city.name}&lt;/li&gt;
          &lt;li&gt;Country: {city.country}&lt;/li&gt;
          &lt;li&gt;Population: {city.population}&lt;/li&gt;
