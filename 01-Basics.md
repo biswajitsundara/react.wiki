@@ -10,7 +10,7 @@ React is a `JavaScript library` created by Facebook
 * A component is mainly consists of `HTML + CSS + JS`
 * The advantage of using component architecture is - `Reusability` & `Separate Concerns`
 
-## Component Tree
+#### Component Tree
 <img src="https://github.com/biswajitsundara/react/blob/main/reactcomponents.png" width="700" height="400">
 
 ## React & ReactDOM
