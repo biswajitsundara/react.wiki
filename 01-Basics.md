@@ -1,7 +1,8 @@
 React is a `JavaScript library` created by Facebook
 * React is a UI library
-* Using React we can build UI components
+* React follows component based architecture (UI components)
 * Basically we build custom HTML elements using React
+* React is declarative
 
 ## Components
 * Components are independent and reusable block of code. 
