@@ -1,3 +1,3 @@
 Welcome to React wiki!
 
-https://www.google.com/imgres?imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fa%2Fa7%2FReact-icon.svg%2F2300px-React-icon.svg.png&imgrefurl=https%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3AReact-icon.svg&tbnid=4fP0joQQKRm5dM&vet=12ahUKEwiGo56v3Yz3AhW3_jgGHWCBDg8QMygAegUIARDHAQ..i&docid=nfz2qKo0MFLwMM&w=2300&h=2000&q=react%20logo&ved=2ahUKEwiGo56v3Yz3AhW3_jgGHWCBDg8QMygAegUIARDHAQ
+![react logo](https://reactjs.org/logo-og.png)
