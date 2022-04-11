@@ -1,30 +1,3 @@
-## Create a React App
-The best way to create a react app is using the [create-react-app](https://github.com/facebook/create-react-app) command
-* Use the command `npx create-react-app hello-world`
-* npx is a package runner that gets downloaded along with npm.
-* If we want to create using npm then follow below two steps:
-    * First install the create-react app globally `npm install create-react-app -g`
-    * Second use the command `create-react-app <project-name>`
+Welcome to React wiki!
 
-## Simple Update
-Go to `App.js` and edit the paragraph `<p>Hello World</p>`
-
-## Running the application
-* Use the command `npm start` 
-* we will see the app `http://localhost:3000/`
-
-## Extensions
-These are not specific to react and not mandatory however these VS code extensions will help
-* Prettier (Preferences -> Settings -> Default formatter -> Set Prettier)
-* Material Icon Theme 
-
-## React 18
-* Currently the react-app generates project in react-18 however the APIs are still pointing to 17 version
-* So make the below changes
-* Replace the `react-dom` import with `import {createRoot} from 'react-dom/client'`
-* Replace the `ReactDOM.render` with the below.
-<pre>
-const container = document.getElementById('root');
-const root = createRoot(container);
-root.render(&lt;App /&gt;);
-</pre>
+https://www.google.com/imgres?imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fa%2Fa7%2FReact-icon.svg%2F2300px-React-icon.svg.png&imgrefurl=https%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3AReact-icon.svg&tbnid=4fP0joQQKRm5dM&vet=12ahUKEwiGo56v3Yz3AhW3_jgGHWCBDg8QMygAegUIARDHAQ..i&docid=nfz2qKo0MFLwMM&w=2300&h=2000&q=react%20logo&ved=2ahUKEwiGo56v3Yz3AhW3_jgGHWCBDg8QMygAegUIARDHAQ
