@@ -20,4 +20,5 @@ The virtual DOM (VDOM) is a programming concept where "virtual" representation o
 * The diffing is accomplished by The diffing algorithm.
 * React updates only the changed node in DOM so its much faster.
 * Virtual DOM is synced with the real DOM using ReactDOM and the process is called `Reconciliation`
+* React maintains keys to keep track of the changes and avoids re-rendering of elements unnecessarily. 
 
