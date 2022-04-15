@@ -18,6 +18,7 @@ These are not specific to react and not mandatory however these VS code extensio
 * Prettier (Preferences -> Settings -> Default formatter -> Set Prettier)
 * Material Icon Theme 
 
+Install React developer tools browser extension - https://reactjs.org/link/react-devtools
 ## React 18
 * Currently the react-app generates project in react-18 however the APIs are still pointing to 17 version
 * So make the below changes
