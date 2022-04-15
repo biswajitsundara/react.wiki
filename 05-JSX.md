@@ -28,3 +28,67 @@ console.log(hello());
 * Creating template becomes easy 
 * Instead of creating separate files for HTML & the java script like angular
 * It maintains both the HTML & Java script functions in one file and it's called `Component` 
+
+
+## Create Element
+Lets see how react elements are created.
+
+Check in browser console
+* If we check the console, we will see an object is logged `react.element`
+* type=h1, children = hello world
+<pre>
+const element = &lt;h1&gt;Hello World&lt;/h1&gt;;
+console.log(element);
+</pre>
+
+The same thing is done by Babel. 
+* go to https://babeljs.io/repl 
+* Type `<h1>Hello World</h1>`
+* We will see the compiled code as below.
+* React.createElement("h1", null, "Hello");
+
+
+## Create Element without JSX
+<pre>
+//Edit App.js
+import React from 'react';
+
+function App() {
+  return  React.createElement("h1",null,"Hello World");
+}
+</pre>
+* The first parameter is the element 
+* The second parameter is the attribute e.g: we can set the id, css class name etc.
+* We can also write this `return  React.createElement("h1",{id:'header'},"Hello World");`
+* Third attribute is the children.  
+
+## Create Element with JSX
+* JSX is not mandatory to create elements however its better to use.
+* The Babel transpiler converts this JSX to createElement and then its rendered in browser.
+<pre>
+function App() {
+  return &lt;h1 id="header"&gt;Hello World&lt;/h1&gt;
+}
+</pre>
+
+## Create Multiple Elements
+JSX can return only one element. So the below code is not going to work
+<pre>
+function App() {
+  return (
+  &lt;h1 id="header"&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;Hello&lt;/p&gt;
+  )
+}
+</pre>
+So the solution is we can wrap the elements within a `div` element
+<pre>
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1 id="header"&gt;Hello World&lt;/h1&gt;
+      &lt;p&gt;Hello&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
