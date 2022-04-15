@@ -5,7 +5,7 @@ JSX stands for JavaScript XML.
 * React uses JSX so we can have HTML code inside java script files.
 
 
-## Without JSX
+## Default Behaviour 
 The below code will throw error because by default we can't write HTML inside java script.
 <pre>
 function hello(){
@@ -33,7 +33,7 @@ console.log(hello());
 ## Create Element
 Lets see how react elements are created.
 
-Check in browser console
+<b>Check in browser console</b>
 * If we check the console, we will see an object is logged `react.element`
 * type=h1, children = hello world
 <pre>
@@ -41,7 +41,7 @@ const element = &lt;h1&gt;Hello World&lt;/h1&gt;;
 console.log(element);
 </pre>
 
-The same thing is done by Babel. 
+<b>The same thing is done by Babel.</b>
 * go to https://babeljs.io/repl 
 * Type `<h1>Hello World</h1>`
 * We will see the compiled code as below.
