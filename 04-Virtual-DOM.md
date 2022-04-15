@@ -1,4 +1,4 @@
-The virtual DOM (VDOM) is a programming concept where "virtual" representation of a UI is kept in memory and synced with the "real" DOM by a library such as ReactDOM.
+The virtual DOM (VDOM) is a programming concept where `virtual` representation of a UI is kept in memory and synced with the `real` DOM by a library such as ReactDOM.
 
 ## DOM
 * DOM Stands for Document Object Model
