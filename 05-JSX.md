@@ -115,6 +115,9 @@ To write a JavaScript expression within JSX you will have to surround the JavaSc
 * We can't write the boolean values within {} instead we need to add template literal {`${variable_name}`}
 * We can write conditional checks also 
 * One thing to remember here, we need to write `className` attribute instead of `class` in JSX. However in the DOM it will show as `class` because we know the JSX gets converted to Java script under the hood.
+* For events we can attach using the {functionName} e.g onClick={clickHandler}
+* Make sure you don't include the round brackets, because the round brackets will execute the function right away and it will error out.
+
 <pre>
 function App() {
 
@@ -131,6 +134,7 @@ function App() {
       &lt;p&gt;valid profile {`${validProfile}`}&lt;/p&gt;
       &lt;p&gt;Account balance {5000+5000}&lt;/p&gt;
       &lt;p className="messages"&gt;{validProfile ? 'valid profile':'invalid profile'}&lt;/p&gt;
+      &lt;button onClick={clickHandler}&gt;click me&lt;/button&gt;
     &lt;/div&gt;
   );
 }
