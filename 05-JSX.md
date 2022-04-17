@@ -92,3 +92,47 @@ function App() {
   );
 }
 </pre>
+
+## JSX Fragments
+There's a problem with the above approach
+* If we keep wrapping up multiple elements within div tag, then in the dom there will be too many divs and the situation is called div soup
+* For tables, lists we can't use div as that will break the structure
+* So the solution is `JSX Fragments`
+* We need to wrap the elements within empty `<> </>`. This will not be added to the DOM
+<pre>
+function App() {
+  return (
+    &lt;&gt;
+      &lt;h1 id="header"&gt;Hello World&lt;/h1&gt;
+      &lt;p&gt;Hello&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+</pre>
+
+## JS Expression in JSX
+To write a JavaScript expression within JSX you will have to surround the JavaScript code in { } brackets.
+* We can't write the boolean values within {} instead we need to add template literal {`${variable_name}`}
+* We can write conditional checks also 
+* One thing to remember here, we need to write `className` attribute instead of `class` in JSX. However in the DOM it will show as `class` because we know the JSX gets converted to Java script under the hood.
+<pre>
+function App() {
+
+  const appName = "my bank";
+  const customer = {
+    name: 'biswajit'
+  };
+  const validProfile=true;
+
+  return (
+    &lt;div&gt;
+      &lt;h1 id="header"&gt;{appName}&lt;/h1&gt;
+      &lt;p&gt;Customer name {customer.name}&lt;/p&gt;
+      &lt;p&gt;valid profile {`${validProfile}`}&lt;/p&gt;
+      &lt;p&gt;Account balance {5000+5000}&lt;/p&gt;
+      &lt;p className="messages"&gt;{validProfile ? 'valid profile':'invalid profile'}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+
