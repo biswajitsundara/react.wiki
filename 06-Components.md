@@ -36,6 +36,42 @@ export default App;
 </pre>
 Note: `<ExpenseItem />` is self closing tag and is equivalent to `<ExpenseItem> </ExpenseItem>`
 
+## Arrow Functions
+We can create the components using arrow functions also.
+<pre>
+const ExpenseItem = () =&gt; {
+    return &lt;h1&gt;Your expenses&lt;/h1&gt;
+}
+export default ExpenseItem;
+</pre>
+
+## Default & Named Exports
+* When we mention default export then the name can be changed while importing.
+<pre>
+const ExpenseItem = () =&gt; {
+    return &lt;h1&gt;Your expenses&lt;/h1&gt;
+}
+export default ExpenseItem;
+----------------------------------------------------
+import MyItem  from "./components/ExpenseItem";
+
+function App() {
+  return &lt;MyItem /&gt;;
+}
+</pre>
+
+* For named export its not possible to change the name & we will have to mention the name within curly braces
+<pre>
+export const ExpenseItem = () =&gt; {
+    return &lt;h1&gt;Your expenses&lt;/h1&gt;
+}
+----------------------------------------------
+import {ExpenseItem}  from "./components/ExpenseItem";
+
+function App() {
+  return &lt;ExpenseItem /&gt;;
+}
+</pre>
 ## Returning multiple elements from components
 Real time the components will return a block of codes containing multiple HTML elements.
 * In react there's a rule, components must return only one root element.
