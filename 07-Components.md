@@ -18,20 +18,23 @@ Create a folder named `components` and under that create the component java scri
 #### ExpenseItem.js
 <pre>
 function ExpenseItem(){
-    return &lt;h2&gt;Expense Item&lt;/h2&gt;
+    return &lt;h1&gt;Your expenses&lt;/h1&gt;
 }
 
 export default ExpenseItem;
 </pre>
 
 #### App.js
-import ExpenseItem from './components/ExpenseItem'; 
 <pre>
-&lt;div>
-      &lt;h2>Hello World&lt;/h2&gt;
-      &lt;ExpenseItem>&lt;/ExpenseItem&gt;
-&lt;/div&gt;
+import ExpenseItem  from "./components/ExpenseItem";
+
+function App() {
+  return &lt;ExpenseItem /&gt;;
+}
+
+export default App;
 </pre>
+
 
 ## Returning multiple elements from components
 Real time the components will return a block of codes containing multiple HTML elements.
