@@ -1,7 +1,10 @@
 Components are independent and reusable bits of code. 
 * A component in react is just a java script function but work in isolation.
-* It returns the HTML/JSX code.
+* The component accepts `props` as input and returns the `HTML/JSX` code.
 * There are two types of components = `Function Components` & `Class Components`
+* The web application will have so many components e.g facebook has 30k components.
+* Let's focus on function components here.
+
 
 ## Naming Conventions
 * The file name, the function name etc should be in `Pascal Case = ExpenseItem`
@@ -10,7 +13,7 @@ Components are independent and reusable bits of code.
 * The pascal case tags are considered as custom component tags E.g `<ExpenseItem>`
 
 
-## Creating the component
+## Creating new component
 Create a folder named `components` and under that create the component java script file.
 #### ExpenseItem.js
 <pre>
