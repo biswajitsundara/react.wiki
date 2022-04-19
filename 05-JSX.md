@@ -140,3 +140,9 @@ function App() {
 }
 </pre>
 
+## JSX differences
+* In HTML it's `class` and in JSX = `className`
+* Equivalent of `for` is `htmlFor` in JSX
+* The property naming convention is camelCase.
+* Instead of `onclick` JSX has `onClick`
+* `tabindex` is mapped to `tabIndex`
