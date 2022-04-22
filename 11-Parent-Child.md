@@ -48,7 +48,7 @@ export default App;
 
 </pre>
 
-## Passing parameters
+## Passing Parameters
 If we want to pass parameter from child component to parent component then follow the below.
 * Here we will try to pass the employee name from the employee component to manager component
 <pre>
