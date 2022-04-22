@@ -6,6 +6,7 @@ The react parent child communication is one of the most common use case.
 * So we have two components - `Manager Card (Parent)` & `Employee Card (Child)`
 * The employee details renders on the screen and when we click on the button `manager details`
 * Then on the employee component it executes the parent function `managerDetails`
+* So we have passed the parent function as props to the child component
 
 <pre>
 // ManagerCard.js
