@@ -1,7 +1,11 @@
 Props are arguments passed into React components. 
 * props stands for properties.
-* Props are passed to components via HTML attributes. 
+* React allows us to pass information to components using props 
 * props helps in building reusable components
+* Data, Objects, functions anything can be passed as props
+* It's an object that stores the values of attributes of a tag and work similar as HTML attributes
+* Props are passed to the component in the same way how arguments are passed to functions
+* Props are read-only (immutable)
 
 ## Single Property
 Let's say we have a component to display employee name. Now we can pass the employee name dynamically using props so the same component can be reused and only data will change.
@@ -101,3 +105,50 @@ export const EmployeeCard = (props) =&gt; {
 }
 </pre>
 This is not possible. The component will render the value that's passed from the component invocation, we can't change the value.
+
+## Reusable
+Let's say we have a component `Link` that has details on how to render link items. Then we have the component `LinkList` where we will call the Link component multiple times with different data.
+<pre>
+//Link.js
+
+export const Link = (props) =&gt;{
+    return (
+        &lt;div&gt;
+          &lt;a href=""&gt;&lt;h3&gt;{props.title}&lt;/h3&gt;&lt;/a&gt;
+          &lt;p&gt;{props.content}&lt;/p&gt;
+        &lt;/div&gt;
+    )
+}
+</pre>
+<pre>
+//LinkSet.js
+
+import { Link } from "./Link";
+export const LinkList = () =&gt; {
+  return (
+    &lt;&gt;
+      &lt;Link
+        title="React  A JavaScript library for building user interfaces"
+        content="React makes it painless to create interactive UIs."
+      /&gt;
+      &lt;Link
+        title="React Tutorial - W3Schools"
+        content="React is a JavaScript library for building user interfaces."
+      /&gt;
+      &lt;Link
+        title="React (JavaScript library) - Wikipedia"
+        content="React is a free and open-source front-end JavaScript library for building user interfaces based on UI components."
+      /&gt;
+    &lt;/&gt;
+  );
+};
+</pre>
+<pre>
+//App.js
+function App() {
+  return &lt;LinkList/&gt;;
+}
+
+export default App;
+
+</pre>
