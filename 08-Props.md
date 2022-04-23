@@ -137,7 +137,7 @@ export const LinkList = () =&gt; {
       /&gt;
       &lt;Link
         title="React (JavaScript library) - Wikipedia"
-        content="React is a free and open-source front-end JavaScript library for building user interfaces based on UI components."
+        content="React is a JavaScript library for building user interfaces based on UI components."
       /&gt;
     &lt;/&gt;
   );
@@ -145,10 +145,21 @@ export const LinkList = () =&gt; {
 </pre>
 <pre>
 //App.js
+
 function App() {
   return &lt;LinkList/&gt;;
 }
 
 export default App;
 
+</pre>
+<pre>
+// Refactoring
+
+We can use destructuring concept of ES6 and extract the values.
+const {title, content} = props;
+And then use {title} instead of {props.title}
+
+We can also write directly in the function argument 
+export const Link = ({title, content}) instead of export const Link = (props)
 </pre>
