@@ -1,4 +1,5 @@
-React allows us to create distinct components that encapsulate behavior we need and then render based on conditions.
+React allows us to display components or elements of a component if the condition is true or false.
+
 * Conditional rendering in React works the same way conditions work in JavaScript.
 * We can place conditions on components or in JSX
 
@@ -55,5 +56,28 @@ export const MaritalStatus = () =&gt; {
       { isMarried ? &lt;MarriedCard /&gt; : &lt;SingleCard /&gt; }
     &lt;/&gt;
   );
+};
+</pre>
+
+## Using Logical && operator
+If we combine two things using `&&` operator -
+* If the first condition satisfies then only the second part will be evaluated.
+* If the first condition fails then it will not go to the second part
+* So we can construct our logic this way `condition && component`
+* Lets say here, we want to display the married component only when the person is married.
+
+<pre>
+import { MarriedCard } from "../conditional rendering/MarriedCard";
+
+export const MaritalStatus = () =&gt; {
+  let isMarried = true;
+  return (
+      &lt;&gt;
+          {
+              isMarried &&
+              &lt;MarriedCard /&gt;
+          }
+    &lt;/&gt;      
+    )
 };
 </pre>
