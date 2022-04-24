@@ -51,3 +51,27 @@ function App() {
 
 export default App;
 </pre>
+
+## CSS Modules
+We can do the same use case using CSS modules.
+* This is similar to CSS however has little difference.
+* We need to have a style file with naming convention 
+* In the component - import the file and then use it.
+
+<pre>
+//AppStyles.module.css
+.success{
+    color: green;
+}
+</pre>
+<pre>
+//CustomerCard
+
+import styles from './AppStyles.module.css';
+
+export const CustomerCard = () =&gt;{
+     return &lt;h1 className={styles.success}&gt;Success&lt;/h1&gt;
+ }
+</pre>
+* The only difference is once CSS attributes are assigned, it will apply in the child components too
+* In CSS modules, it will not change the stylings of child components.
