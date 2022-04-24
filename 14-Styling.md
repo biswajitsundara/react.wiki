@@ -73,5 +73,6 @@ export const CustomerCard = () =&gt;{
      return &lt;h1 className={styles.success}&gt;Success&lt;/h1&gt;
  }
 </pre>
-* The only difference is once CSS attributes are assigned, it will apply in the child components too
+* The external css files (.css) have global scope
+* However the style definitions in css modules file are scoped to specific components instead of globally.
 * In CSS modules, it will not change the stylings of child components.
