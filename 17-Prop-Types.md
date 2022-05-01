@@ -81,3 +81,6 @@ Link.defaultProps = {
    content="Content 3"
 /&gt;
 </pre>
+
+## Required Props
+We can mention `isRequired`
