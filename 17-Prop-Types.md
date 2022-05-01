@@ -83,4 +83,29 @@ Link.defaultProps = {
 </pre>
 
 ## Required Props
-We can mention `isRequired`
+* We can mention `isRequired` on the propTypes
+* If we don't pass the required properties, then component will still render
+* But there will be error on console.
+<pre>
+//Link.js
+Link.propTypes = {
+  title: propTypes.string.isRequired,
+  content: propTypes.string,
+  users: propTypes.array
+}
+
+//LinkList.js
+&lt;Link
+   // title="Title 2"
+   content="Content 2"
+   users={users}
+/&gt;
+</pre>
+<pre>
+//Console error
+
+Warning: Failed prop type: The prop `title` is marked as required in `Link`, but its value is `undefined`.
+    at Link (http://localhost:3000/static/js/bundle.js:203:25)
+    at LinkList
+    at App
+</pre>
