@@ -5,7 +5,7 @@ State means data being used in the component at that particular time
 * A component's state can change over time
 * And Whenever it changes, the component `re-renders` to reflect the changed values
 
-## The problem
+## The Problem
 Let's say we are displaying a text and on clicking a button we want to change the text.
 * After clicking on the button the `name` value changes but the change doesn't reflect on UI.
 * Because react renders the data once and then its not watching the variable for changes
@@ -28,10 +28,52 @@ export const Student = () =&gt; {
 };
 </pre>
 
-## The solution
+## The Solution
+* The solution is we need to use `useState` hook
+* Hooks are special functions in react designed to do a specific task
+* We can tell what it does from its name
+* The name starts with `use` and then the hook name (e.g useState to manage state)
+* The use state hook give us the `state of the data` and provides us `a way to change it`.
+* When the state changes, react will re-render the component
 
+
+<pre>
+import { useState } from "react";
+
+export const Student = () =&gt; {
+
+  const [name, setName] = useState("John Doe");
+  const [age, setAge] = useState(23);
+
+  const clickHandler = () =&gt; {
+    setName("Tifany Taylor");
+    setAge(30);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;
+        {name} is {age} years old
+      &lt;/p&gt;
+      &lt;button onClick={clickHandler}&gt;Change Name&lt;/button&gt;
+    &lt;/div&gt;
+  );
+};
+
+</pre>
+
+## Explanation
+* `name` and `age` are the variable names
+* Usually the state updating functions follow the naming convention `set<variable_name>`
+* setName is the function to manage the state of the `name` variable.
+* John doe is the initial state / value assigned to the variable name.
+* When the click event happens it updates the state to `Tifany`
+* As we know when the state changes, it re renders the component
+* And now the `name` value is changed to `Tifany`, so we see that on UI.
 
 ## Props vs State
+
+
 | Props                                                            |      State                                      | 
 |------------------------------------------------------------------|:-----------------------------------------------:|
 | Props get passed to the component                                | State is managed within the component           | 
@@ -39,8 +81,10 @@ export const Student = () =&gt; {
 | Props are immutable <br>(_owned by parent and can't be changed_) | State can be changed <br>(_owned by component_) |
 | Accessed by `props` object                                       | Accessed by `useState` hook/function            |
 
-## UseCase
-Lets say there's a message `you have an outstanding bill amount` & when the user pays the bill, the message changes to `Your bill is paid`
+## Another UseCase
+Lets say we have a bill payment application
+* There's a message `you have an outstanding bill amount` 
+* when the user pays the bill, the message changes to `Your bill is paid`
 
 <pre>
 //PaymentCard.js
@@ -63,7 +107,7 @@ export const PaymentCard = () =&gt; {
 //App.js
 
 function App() {
-  return <PaymentCard/>
+  return &lt;PaymentCard/&gt;
 }
 
 </pre>
