@@ -4,6 +4,7 @@ State means data being used in the component at that particular time
 * We can say, the state is a built-in `React object` that contains data or information about the component. 
 * A component's state can change over time
 * And Whenever it changes, the component `re-renders` to reflect the changed values
+* The data/data type can be anything object, array, number, boolean etc.
 
 ## The Problem
 Let's say we are displaying a text and on clicking a button we want to change the text.
