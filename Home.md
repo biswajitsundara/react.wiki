@@ -5,3 +5,4 @@ Welcome to React wiki!
 * Search for `emmet`
 * Key = javascript
 * Value = javascriptreact 
+* Then inside function the html emmet will work.
