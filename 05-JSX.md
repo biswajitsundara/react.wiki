@@ -153,9 +153,27 @@ export function Jsxdemo() {
 }
 </pre>
 
+## JS Expression Evaluation
+We can have JSX expression for performing calculation/evaluation directly.
+* Here the numbers are added, or a random number is generated directly in JSX
+* Basically we can evaluate valid java script expressions within {}
+* We can have conditional check also, based on validProfile value it will display the message.
+<pre>
+export function Jsxdemo() {
+  const validProfile = true;
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{5000 + 5000}&lt;/p&gt;
+      &lt;p&gt;{Math.random() * 10}&lt;/p&gt;
+      &lt;p className="messages"&gt;
+        {validProfile ? "valid profile" : "invalid profile"}
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+
 ## JS Expression in JSX
-To write a JavaScript expression within JSX you will have to surround the JavaScript code in { } brackets.
-* We can write conditional checks also 
 * One thing to remember here, we need to write `className` attribute instead of `class` in JSX. However in the DOM it will show as `class` because we know the JSX gets converted to Java script under the hood.
 * For events we can attach using the {functionName} e.g onClick={clickHandler}
 * Make sure you don't include the round brackets, because the round brackets will execute the function right away and it will error out.
