@@ -110,9 +110,51 @@ function App() {
 }
 </pre>
 
+## JS Expression For Data Types
+To write a JavaScript expression within JSX you will have to surround the JavaScript code in { } brackets.
+* String, number, array values can be represented as it is.
+<pre>
+export function Jsxdemo() {
+  const bankname = "BisBank";
+  const balance = 5000;
+  const fruits = ["Apple", "Mango", "Strawberry"];
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{bankname}&lt;/h1&gt;
+      &lt;p&gt;{balance}&lt;/p&gt;
+      &lt;p&gt;{fruits}&lt;/p&gt;
+
+      &lt;p&gt;{"Biswajit"}&lt;/p&gt;
+      &lt;p&gt;{30}&lt;/p&gt;
+      &lt;p&gt;{["savings", "current"]}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+
+## JS Expression For Boolean/Object
+* We can't write the boolean values within {} instead we need to add template literal {`${variable_name}`}
+* We can't write object value as it is within {} instead we can do this way {JSON.stringify(objectvariablename)} or access specific field
+<pre>
+export function Jsxdemo() {
+  const married = false;
+  const address = {
+    street: "12 Park Street",
+    pin: 75012,
+  };
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{`${married}`}&lt;/p&gt;
+      &lt;p&gt;{JSON.stringify(address)}&lt;/p&gt;
+      &lt;p&gt;{address.street}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+
 ## JS Expression in JSX
 To write a JavaScript expression within JSX you will have to surround the JavaScript code in { } brackets.
-* We can't write the boolean values within {} instead we need to add template literal {`${variable_name}`}
 * We can write conditional checks also 
 * One thing to remember here, we need to write `className` attribute instead of `class` in JSX. However in the DOM it will show as `class` because we know the JSX gets converted to Java script under the hood.
 * For events we can attach using the {functionName} e.g onClick={clickHandler}
