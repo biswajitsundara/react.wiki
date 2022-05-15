@@ -27,7 +27,7 @@ function App() {
 export default App;
 </pre>
 
-## InLine Styling
+## Inline Styling
 For inline styling we need to create an object and then set the style attribute of the element.
 <pre>
 //CustomerCard.js
@@ -50,6 +50,18 @@ function App() {
 }
 
 export default App;
+</pre>
+
+## Inline Styling
+We can also write the styles directly in JSX
+* Since style is an object so we will have two curly braces.
+* For example `style={}` for dynamic styles and since style is an object `style={{color:red}}`
+<pre>
+&lt;a href="/create" style={{
+                   color: 'white',
+                   backgroundColor:'#f1356d',
+                   borderRadius: '8px'
+               }}&gt;New Blog&lt;/a&gt;
 </pre>
 
 ## CSS Modules
