@@ -45,3 +45,46 @@ function App() {
 export default App;
 </pre>
 
+## Parameterized Event
+Lets say when we click on a button, we pass some value and then execute the event.
+* We can't do this way `<button onClick={hello('Alia')}>` as this will invoke the function at the rendering time
+* We need to wrap within another function `<button onClick= { () => {function(parameter)} }`
+* If we are writing in one line we can get rid of one set of curly braces `<button onClick= { () => function(parameter) }`
+<pre>
+export const Home = () =&gt; {
+
+  const clickHandler =(userName)=&gt;{
+     console.log(`Hello ${userName}`);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Home&lt;/h1&gt;
+      &lt;button onClick={()=&gt;{clickHandler('Alia')}}&gt;Hello&lt;/button&gt;
+      &lt;button onClick={()=&gt; clickHandler('Katrina')}&gt;Another Hello&lt;/button&gt;
+    &lt;/div&gt;
+  );
+};
+</pre>
+
+## Accessing Event Object
+When we work with events, we would need to work with the event object also
+* The event object is passed to the event handler that has triggered the event.
+* The name can be anything e, event etc and the sequence also doesn't matter.
+<pre>
+export const Home = () =&gt; {
+
+  const clickHandler =(userName, event)=&gt;{
+     console.log(`Hello ${userName}`);
+     console.log(event.target);
+     console.log(event);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Home&lt;/h1&gt;
+      &lt;button onClick={(event)=&gt; clickHandler('Katrina', event)}&gt;Hello&lt;/button&gt;
+    &lt;/div&gt;
+  );
+};
+</pre>
