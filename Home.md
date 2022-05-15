@@ -12,3 +12,9 @@ Welcome to React wiki!
 * Go to extensions
 * Search for `Simple React Snippets`
 * Then just type `sfc` and it will create a stateless function component.
+
+### React Developer Tools
+* Go to chrome webstore 
+* Search for `React Developer Tools` and install
+* Now go to developer tools -> components tab
+* We can see the different components and all the details.
