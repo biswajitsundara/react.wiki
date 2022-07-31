@@ -78,7 +78,9 @@ export const Student = () =&gt; {
 | Props                                                            |      State                                      | 
 |------------------------------------------------------------------|:-----------------------------------------------:|
 | Props get passed to the component                                | State is managed within the component           | 
-| Function parameters                                              | Variables declared in the function body         |   
+| Function parameters                                              | Variables declared in the function body         |
+| Readonly                                                         | It changes                                      | 
+| Used to pass data from parent to child component                 | Local to comp. can't be accessed from outside   |    
 | Props are immutable <br>(_owned by parent and can't be changed_) | State can be changed <br>(_owned by component_) |
 | Accessed by `props` object                                       | Accessed by `useState` hook/function            |
 
