@@ -18,3 +18,8 @@ Welcome to React wiki!
 * Search for `React Developer Tools` and install
 * Now go to developer tools -> components tab
 * We can see the different components and all the details.
+
+### Emmet Shortcuts
+* Type `imr` and press TAB will import react
+* Type `cc` and press enter will create a class component
+* Type `sfc` will create a functional component.
