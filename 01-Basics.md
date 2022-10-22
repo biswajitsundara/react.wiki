@@ -3,7 +3,7 @@ React is a client side `JavaScript library` that helps to build modern reactive 
 * React is an UI library created by Facebook
 * React follows component based architecture (UI components)
 * Basically we build custom HTML elements using React
-* React is declarative
+* React is declarative (say what to do without explicitly specifying each instruction)
 
 ## Components
 * Components are independent and reusable block of code. 
