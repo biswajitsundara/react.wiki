@@ -1,5 +1,6 @@
-React is a `JavaScript library` created by Facebook
-* React is a UI library
+React is a client side `JavaScript library` that helps to build modern reactive user interfaces for web.
+
+* React is an UI library created by Facebook
 * React follows component based architecture (UI components)
 * Basically we build custom HTML elements using React
 * React is declarative
