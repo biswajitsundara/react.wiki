@@ -12,7 +12,7 @@ React is a client side `JavaScript library` that helps to build modern reactive 
 * The advantage of using component architecture is - `Reusability` & `Separate Concerns`
 
 #### Component Tree
-<img src="https://github.com/biswajitsundara/react/blob/main/reactcomponents.png" width="700" height="400">
+<img src="https://github.com/biswajitsundara/react/blob/main/wiki/reactcomponents.png" width="700" height="400">
 
 ## React & ReactDOM
 * React & react dom are two libraries that we are going to work
