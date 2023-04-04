@@ -76,7 +76,7 @@ export const Student = () =&gt; {
 
 
 | Props                                                            |      State                                      | 
-|------------------------------------------------------------------|:-----------------------------------------------:|
+|------------------------------------------------------------------|-------------------------------------------------|
 | Props get passed to the component                                | State is managed within the component           | 
 | Function parameters                                              | Variables declared in the function body         |
 | Readonly                                                         | It changes                                      | 
