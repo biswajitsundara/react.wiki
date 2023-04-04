@@ -114,3 +114,10 @@ function App() {
 }
 
 </pre>
+
+## Notes
+* The `useState` Hook allows us to track state in a function component.
+* Props are like function parameter (we pass data from outside to the component)
+* States are like local variable of a function 
+* The change in state can be done based on user interaction or by system generated events.
+* This can't be used in class component (class has different way of doing this)
