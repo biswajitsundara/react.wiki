@@ -11,23 +11,27 @@ Let's say we are displaying a text and on clicking a button we want to change th
 * After clicking on the button the `name` value changes but the change doesn't reflect on UI.
 * Because react renders the data once and then its not watching the variable for changes
 * So when the data changes it doesn't trigger the re render of the component
-<pre>
-export const Student = () =&gt; {
+```js
+import React from "react";
+
+const Problem = () => {
   let name = "John Doe";
 
-  const clickHandler = () =&gt; {
-    name = "Tiffany Taylor";
+  const clickHandler = () => {
+    name = "Jany Clark";
     console.log(name);
   };
 
   return (
-    &lt;div&gt;
-      &lt;p&gt;{name}&lt;/p&gt;
-      &lt;button onClick={clickHandler}&gt;Change Name&lt;/button&gt;
-    &lt;/div&gt;
+    <div>
+      <p>{name}</p>
+      <button onClick={clickHandler}>Change Name</button>
+    </div>
   );
 };
-</pre>
+
+export default Problem;
+```
 
 ## The Solution
 * The solution is we need to use `useState` hook
@@ -37,31 +41,31 @@ export const Student = () =&gt; {
 * The use state hook give us the `state of the data` and provides us `a way to change it`.
 * When the state changes, react will re-render the component
 
-
-<pre>
+```js
 import { useState } from "react";
 
-export const Student = () =&gt; {
-
+const Solution = () => {
   const [name, setName] = useState("John Doe");
   const [age, setAge] = useState(23);
 
-  const clickHandler = () =&gt; {
-    setName("Tifany Taylor");
+  const clickHandler = () => {
+    setName("Jenny Clark");
     setAge(30);
   };
 
   return (
-    &lt;div&gt;
-      &lt;p&gt;
+    <div>
+      <p>
         {name} is {age} years old
-      &lt;/p&gt;
-      &lt;button onClick={clickHandler}&gt;Change Name&lt;/button&gt;
-    &lt;/div&gt;
+      </p>
+      <button onClick={clickHandler}>Change Name</button>
+    </div>
   );
 };
 
-</pre>
+export default Solution;
+```
+
 
 ## Explanation
 * `name` and `age` are the variable names
@@ -89,31 +93,23 @@ Lets say we have a bill payment application
 * There's a message `you have an outstanding bill amount` 
 * when the user pays the bill, the message changes to `Your bill is paid`
 
-<pre>
-//PaymentCard.js
-
+```js
 import { useState } from "react";
 
-export const PaymentCard = () =&gt; {
-
-    const [message, setPayment]=useState('You have an outstanding bill amount of $100');
-    return (
-      &lt;div&gt;
-        &lt;h1&gt;{message}&lt;/h1&gt;
-        &lt;button onClick={()=&gt;setPayment('Your bill is paid')}&gt;Pay&lt;/button&gt;
-      &lt;/div&gt;
-    );  
+const PaymentCard = () => {
+  const [message, setPayment] = useState(
+    "You have an outstanding bill amount of $100"
+  );
+  return (
+    <div>
+      <h1>{message}</h1>
+      <button onClick={() => setPayment("Your bill is paid")}>Pay</button>
+    </div>
+  );
 };
-</pre>
 
-<pre>
-//App.js
-
-function App() {
-  return &lt;PaymentCard/&gt;
-}
-
-</pre>
+export default PaymentCard;
+```
 
 ## Notes
 * The `useState` Hook allows us to track state in a function component.
