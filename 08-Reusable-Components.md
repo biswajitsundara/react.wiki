@@ -3,10 +3,10 @@ Often we will come across reusable/repeated components
 * So we need to iterate over the data and create component dynamically.
 
 
-## The data
-We will use the below data for all examples. Place it in `App.js` file
-<pre>
-const citiesData = [
+## 1. The data
+We will use the below data for all examples. Place it in `Data.js` file
+```js
+export const citiesData = [
     {
       id: "london",
       name: "London",
@@ -26,61 +26,95 @@ const citiesData = [
       population: 725000,
     },
   ];
-</pre>
+```
 
-## Display List Data (Loop)
+## 2. Display List Data (Loop)
 Let's take a simple example, we want to display a list of data using a loop.
 
-<pre>
-  //App.js
+```js
+import { citiesData } from "./Data";
+
+const DataList = () => {
+
+  //Approach 1 using loop  
   const citiesList = [];
-  for (let i = 0; i &lt; citiesData.length; i++) {
-    const city = &lt;li&gt;{citiesData[i].name}&lt;/li&gt;;
+  for (let i = 0; i < citiesData.length; i++) {
+    const city = <li>{citiesData[i].name}</li>;
     citiesList.push(city);
   }
 
-  return &lt;ul&gt;{citiesList}&lt;/ul&gt;;
-</pre>
+  return (
+    <>
+      <ul>{citiesList}</ul>
+    </>
+  );
+};
 
-## Display List Data (Map)
+export default DataList;
+```
+
+## 3. Display List Data (Map)
 We can do the same thing using the array map method.
-<pre>
-//App.js
-const citiesList = citiesData.map((city) =&gt; &lt;li&gt;{city.name}&lt;/li&gt;);
-return &lt;ul&gt;{citiesList}&lt;/ul&gt;;
+* We can also place the map method directly between the `ul` tags
+* If you check the console, you will see errors. 
+* React will complain all child elements should have unique keys.
+```js
+import { citiesData } from "./Data";
 
-We can also place the map method directly between the `ul` tags
-However if you check the console, you will see errors. 
-React will complain all child elements should have unique keys.
+const DataList = () => {
 
-//Adding the keys
-const citiesList = citiesData.map((city) =&gt; &lt;li key={city.id}&gt;{city.name}&lt;/li&gt;);
-return &lt;ul&gt;{citiesList}&lt;/ul&gt;;
-</pre>
+  //Approach 2 using map
+  const citiesList1 = citiesData.map((city) => <li>{city.name}</li>);
 
+  //Approach 3 using map with key
+  const citiesList2 = citiesData.map((city) => (
+    <li key={city.id}>{city.name}</li>
+  ));
 
-## Splitting Components
-Here we have good reasons to split the components. Let's have the list item in a separate component.
+  return (
+    <>
+      <ul>{citiesList1}</ul>
+      <ul>{citiesList2}</ul>
+    </>
+  );
+};
 
-<pre>
-//CityItem.js
-export const CityItem = ({city}) =&gt;{
-    return (
-        &lt;ul&gt;
-         &lt;li&gt;Name: {city.name}&lt;/li&gt;
-         &lt;li&gt;Country: {city.country}&lt;/li&gt;
-         &lt;li&gt;Population: {city.population}&lt;/li&gt;
-        &lt;/ul&gt; 
-    );
-}
-</pre>
+export default DataList;
+```
 
-<pre>
-//App.js
-import { CityItem } from "./components/CityItem";
-const citiesList = citiesData.map((city) =&gt; 
-    &lt;CityItem city={city} key={city.id} /&gt; 
-);
+## 4. Splitting Components
+Here we have good reasons to split the components. 
+* Let's have the list item in a separate component.
 
-return &lt;div&gt;{citiesList}&lt;/div&gt;;
-</pre>
+```js
+//CityItem.jsx
+
+const CityItem = ({ city }) => {
+  return (
+    <ul>
+      <li>Name: {city.name}</li>
+      <li>Country: {city.country}</li>
+      <li>Population: {city.population}</li>
+    </ul>
+  );
+};
+
+export default CityItem;
+```
+
+```js
+//Cities.jsx
+
+import CityItem  from "./CityItem";
+import { citiesData } from "./Data";
+
+const Cities = () => {
+  const citiesList = citiesData.map((city) => (
+    <CityItem city={city} key={city.id} />
+  ));
+
+  return <div>{citiesList}</div>;
+};
+
+export default Cities;
+```
