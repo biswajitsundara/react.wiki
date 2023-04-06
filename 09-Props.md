@@ -7,7 +7,7 @@ Props are arguments passed into React components.
 * Props are passed to the component in the same way how arguments are passed to functions
 * Props are read-only (immutable)
 
-## Single Property
+## 1. Single Property
 Let's say we have a component to display employee name. 
 * Now we can pass the employee name dynamically using props 
 * So the same component can be reused and only data will change.
@@ -38,134 +38,145 @@ const Employee = () => {
 export default Employee;
 ```
 
-## Multiple Properties 
+## 2. Multiple Properties 
 We can pass multiple properties separated by space. 
 * In the below example we are passing `name` & `husband` properties
-<pre>
-//EmployeeCard.js
-
-export const EmployeeCard = (props) =&gt; {
+```js
+const EmployeeCard = (props) => {
   return (
-    &lt;h1&gt;
+    <h1>
       Employee Name: {props.name} husband: {props.husband}
-    &lt;/h1&gt;
+    </h1>
   );
 };
 
-//App.js
+export default EmployeeCard;
+```
 
-function App() {
+```js
+import EmployeeCard from "./EmployeeCard"
+
+const Employee = () => {
   return (
-    &lt;div&gt;
-      &lt;EmployeeCard name ="Aishwarya" husband = "Abhishek"/&gt;
-      &lt;EmployeeCard name ="Kajol" husband = "Ajay" /&gt;
-    &lt;/div&gt;
- );
+    <div>
+      <EmployeeCard name ="Aishwarya" husband = "Abhishek"/>
+      <EmployeeCard name ="Kajol" husband = "Ajay" />
+    </div>
+  );
+};
 
-</pre>
+export default Employee;
+```
 
-## Children Properties
+## 3. Children Properties
 Children props are used to render the content included between the opening and closing tags when invoking a component.
 * Properties that we are sure of them, that we can pass with a named argument/parameter.
 * Properties for which we don't have any clue / dynamic HTML content then children props should be used.
 * The children properties are passed between the opening & closing tags of the invoking component
 * Then `props.children` renders the passed content in the component.
 * If anything is passed then `props.children` renders that else renders nothing
-<pre>
-//EmployeeCard.js
+```js
+import EmployeeCard from "./EmployeeCard"
 
-export const EmployeeCard = (props) =&gt; {
-    return (
-      &lt;div&gt;
-        &lt;h1&gt;
-          Employee Name: {props.name} husband: {props.husband}
-        &lt;/h1&gt;
-        {props.children}
-      &lt;/div&gt;
-    );  
+const Employee = () => {
+  return (
+    <div>
+      <EmployeeCard name="Aishwarya" husband="Abhishek" />
+      <EmployeeCard name="Kajol" husband="Ajay">
+        <button>More Details</button>
+      </EmployeeCard>
+      <EmployeeCard name="Katrina" husband="Vicky">
+        <p>Katrina is recently married</p>
+      </EmployeeCard>
+    </div>
+  );
 };
 
-//App.js
+export default Employee;
+```
 
-function App() {
+```js
+const EmployeeCard = (props) => {
   return (
-    &lt;div&gt;
-      &lt;EmployeeCard name="Aishwarya" husband="Abhishek" /&gt;
-      &lt;EmployeeCard name="Kajol" husband="Ajay"&gt;
-        &lt;button&gt;More Details&lt;/button&gt;
-      &lt;/EmployeeCard&gt;
-      &lt;EmployeeCard name="Katrina" husband="Vicky"&gt;
-        &lt;p&gt;Katrina is recently married&lt;/p&gt;
-      &lt;/EmployeeCard&gt;
-    &lt;/div&gt;
+    <div>
+      <h1>
+        Employee Name: {props.name} husband: {props.husband}
+      </h1>
+      {props.children}
+    </div>
   );
-}
-</pre>
+};
 
-## Special Rule
-Props are immutable means the values can't be changed
-<pre>
-export const EmployeeCard = (props) =&gt; {
+export default EmployeeCard;
+```
+
+## 4. Special Rule
+* Props are immutable means the values can't be changed
+* This is not possible. The component will render the value that's passed from the component invocation, we can't change the value.
+```js
+export const EmployeeCard = (props) => {
   props.name = 'Anushka' 
-  return &lt;h1&gt;Employee {props.name}&lt;/h1&gt;
+  return <h1>Employee {props.name}</h1>
 }
-</pre>
-This is not possible. The component will render the value that's passed from the component invocation, we can't change the value.
+```
 
-## Reusable
-Let's say we have a component `Link` that has details on how to render link items. Then we have the component `LinkList` where we will call the Link component multiple times with different data.
-<pre>
-//Link.js
 
-export const Link = (props) =&gt;{
-    return (
-        &lt;div&gt;
-          &lt;a href=""&gt;&lt;h3&gt;{props.title}&lt;/h3&gt;&lt;/a&gt;
-          &lt;p&gt;{props.content}&lt;/p&gt;
-        &lt;/div&gt;
-    )
-}
-</pre>
-<pre>
-//LinkSet.js
+## 5. Reusable
+* Let's say we have a component `Link` that has details on how to render link items. 
+* Then we have the component `LinkList` where we will call the Link component multiple times with different data.
 
-import { Link } from "./Link";
-export const LinkList = () =&gt; {
+```js
+const Link = (props) => {
   return (
-    &lt;&gt;
-      &lt;Link
+    <div>
+      <a href="">
+        <h3>{props.title}</h3>
+      </a>
+      <p>{props.content}</p>
+    </div>
+  );
+};
+
+export default Link;
+```
+
+```js
+import Link  from "./Link";
+
+const LinkList = () => {
+    return (
+    <>
+      <Link
         title="React  A JavaScript library for building user interfaces"
         content="React makes it painless to create interactive UIs."
-      /&gt;
-      &lt;Link
+      />
+      <Link
         title="React Tutorial - W3Schools"
         content="React is a JavaScript library for building user interfaces."
-      /&gt;
-      &lt;Link
+      />
+      <Link
         title="React (JavaScript library) - Wikipedia"
         content="React is a JavaScript library for building user interfaces based on UI components."
-      /&gt;
-    &lt;/&gt;
+      />
+    </>
   );
 };
-</pre>
-<pre>
-//App.js
 
-function App() {
-  return &lt;LinkList/&gt;;
-}
+export default LinkList;
+```
 
-export default App;
 
-</pre>
-<pre>
-// Refactoring
 
-We can use destructuring concept of ES6 and extract the values.
+
+## 6. Refactoring
+
+* We can use destructuring concept of ES6 and extract the values.
+```js
 const {title, content} = props;
 And then use {title} instead of {props.title}
+```
 
-We can also write directly in the function argument 
-export const Link = ({title, content}) instead of export const Link = (props)
-</pre>
+* We can also write directly in the function argument 
+```js 
+export const Link = ({title, content}) instead of export const Link = (props) 
+```
