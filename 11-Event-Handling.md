@@ -63,7 +63,7 @@ const Parameterized = () => {
 export default Parameterized;
 ```
 
-## Accessing Event Object
+## 3. Accessing Event Object
 When we work with events, we would need to work with the event object also
 * The event object is passed to the event handler that has triggered the event.
 * The name can be anything e, event etc and the sequence also doesn't matter.
