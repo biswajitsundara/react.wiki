@@ -8,33 +8,39 @@ Props are arguments passed into React components.
 * Props are read-only (immutable)
 
 ## Single Property
-Let's say we have a component to display employee name. Now we can pass the employee name dynamically using props so the same component can be reused and only data will change.
+Let's say we have a component to display employee name. 
+* Now we can pass the employee name dynamically using props 
+* So the same component can be reused and only data will change.
+```js
+const EmployeeCard = (props) => {
 
-<pre>
-//EmployeeCard.js
+    return (
+        <h1>
+          Employee Name: {props.name}
+        </h1>
+      );
+}
+ 
+export default EmployeeCard;
+```
+```js
+import EmployeeCard from "./EmployeeCard"
 
-export const EmployeeCard = (props) =&gt; {
+const Employee = () => {
   return (
-    &lt;h1&gt;
-      Employee Name: {props.name}
-    &lt;/h1&gt;
+    <div>
+      <EmployeeCard name="Aishwarya" />
+      <EmployeeCard name="Kajol" />
+    </div>
   );
 };
 
-//App.js
-
-function App() {
-  return (
-    &lt;div&gt;
-      &lt;EmployeeCard name="Aishwarya"/&gt;
-      &lt;EmployeeCard name="Kajol"/&gt;
-    &lt;/div&gt;
- );
-
-</pre> 
+export default Employee;
+```
 
 ## Multiple Properties 
-We can pass multiple properties separated by space. In the below example we are passing `name` & `husband` properties
+We can pass multiple properties separated by space. 
+* In the below example we are passing `name` & `husband` properties
 <pre>
 //EmployeeCard.js
 
