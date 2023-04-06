@@ -9,82 +9,81 @@ The user interacts with the react app through the events
 * React event handlers are written inside curly braces - `onClick={shoot}`  instead of `onClick="shoot()"`
 * Make sure not to include the round brackets `()` as that will invoke the function at the begining itself.
 
-## UseCase
-<pre>
-//GreetingCard.js
-
-export const GreetingCard = () =&gt; {
-  const greetHandler = () =&gt; {
+## 1. Basic Example
+```js
+const BasicEvent = () => {
+    
+  const greetHandler = () => {
     alert("Hello User");
   };
 
-  const meetHandler = (event, name) =&gt; {
-      console.log(event);
-      alert (`Good to meet you ${name}`);
+  const meetHandler = (event, name) => {
+    console.log(event);
+    alert(`Good to meet you ${name}`);
   };
 
   return (
-    &lt;div&gt;
-      &lt;button onClick={greetHandler}&gt;Greet&lt;/button&gt;
-      &lt;button onClick={ (event) =&gt; meetHandler(event,'Biswajit')}&gt;Meet&lt;/button&gt;
-    &lt;/div&gt;
+    <div>
+      <button onClick={greetHandler}>Greet</button>
+      <button onClick={(event) => meetHandler(event, "Biswajit")}>Meet</button>
+    </div>
   );
 };
-//We can pass the event objects also.
-</pre>
 
-<pre>
-//App.js
+export default BasicEvent;
+```
 
-import { GreetingCard } from "./components/GreetingCard";
-
-function App() {
-  return &lt;GreetingCard/&gt;;
-}
-
-export default App;
-</pre>
-
-## Parameterized Event
+## 2. Parameterized Event
 Lets say when we click on a button, we pass some value and then execute the event.
 * We can't do this way `<button onClick={hello('Alia')}>` as this will invoke the function at the rendering time
 * We need to wrap within another function `<button onClick= { () => {function(parameter)} }`
 * If we are writing in one line we can get rid of one set of curly braces `<button onClick= { () => function(parameter) }`
-<pre>
-export const Home = () =&gt; {
-
-  const clickHandler =(userName)=&gt;{
-     console.log(`Hello ${userName}`);
-  }
+```js
+const Parameterized = () => {
+    
+  const clickHandler = (userName) => {
+    console.log(`Hello ${userName}`);
+  };
 
   return (
-    &lt;div&gt;
-      &lt;h1&gt;Home&lt;/h1&gt;
-      &lt;button onClick={()=&gt;{clickHandler('Alia')}}&gt;Hello&lt;/button&gt;
-      &lt;button onClick={()=&gt; clickHandler('Katrina')}&gt;Another Hello&lt;/button&gt;
-    &lt;/div&gt;
+    <div>
+      <h1>Home</h1>
+      <button
+        onClick={() => {
+          clickHandler("Alia");
+        }}
+      >
+        Hello
+      </button>
+      <button onClick={() => clickHandler("Katrina")}>Another Hello</button>
+    </div>
   );
 };
-</pre>
+
+export default Parameterized;
+```
 
 ## Accessing Event Object
 When we work with events, we would need to work with the event object also
 * The event object is passed to the event handler that has triggered the event.
 * The name can be anything e, event etc and the sequence also doesn't matter.
-<pre>
-export const Home = () =&gt; {
 
-  const clickHandler =(userName, event)=&gt;{
-     console.log(`Hello ${userName}`);
-     console.log(event.target);
-     console.log(event);
-  }
+```js
+const EventObject = () => {
+    
+  const clickHandler = (userName, event) => {
+    console.log(`Hello ${userName}`);
+    console.log(event.target);
+    console.log(event);
+  };
 
   return (
-    &lt;div&gt;
-      &lt;h1&gt;Home&lt;/h1&gt;
-      &lt;button onClick={(event)=&gt; clickHandler('Katrina', event)}&gt;Hello&lt;/button&gt;
-    &lt;/div&gt;
+    <div>
+      <h1>Home</h1>
+      <button onClick={(event) => clickHandler("Katrina", event)}>Hello</button>
+    </div>
   );
 };
-</pre>
+
+export default EventObject;
+```
