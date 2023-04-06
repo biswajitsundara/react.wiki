@@ -4,29 +4,21 @@ Lists are used to display data in an ordered format and in react we can implemen
 
 ## UseCase
 Lets say we have a list of names to be displayed.
-<pre>
-// NameCard
-export const NameCard = () =&gt; {
+```js
+const ListItem = () => {
   const names = ["Kareena", "Anushka", "Alia"];
 
-  return &lt;div&gt;
-      {
-         names.map((name) =&gt; {
-            return &lt;h1 key={name}&gt;{name}&lt;/h1&gt;;
-        })
-      }
-    &lt;/div&gt;
-}
-</pre>
-<pre>
-//App.js
-
-function App() {
   return (
-   &lt;NameCard/&gt;
+    <div>
+      {names.map((name) => {
+        return <h1 key={name}>{name}</h1>;
+      })}
+    </div>
   );
-}
-</pre>
+};
+
+export default ListItem;
+```
 
 ## List Keys
 React looks for a `key` attribute when we render list of items.
