@@ -25,51 +25,51 @@ The virtual DOM (VDOM) is a programming concept where `virtual` representation o
 ## Let's see the difference
 
 ### index.js
-<pre>
+```html
 function setTimer() {
   const element1 = `
-&lt;div&gt;
-   &lt;h1&gt; Java Script &lt;/h1&gt; 
-   &lt;input type="text" /&gt;
-   &lt;p&gt;${new Date().toLocaleTimeString()}&lt;/p&gt;
-&lt;/div&gt;
-`;
+  <div>
+     <h1> Java Script </h1> 
+     <input type="text" />
+     <p>${new Date().toLocaleTimeString()}</p>
+  </div>
+  `;
 
   document.getElementById("container1").innerHTML = element1;
 
   const element2 = React.createElement(
-      'div',
-      null,
-      React.createElement('h1',null,'React'),
-      React.createElement('input',{type: "text"},null),
-      React.createElement('p',null,new Date().toLocaleTimeString())
+    "div",
+    null,
+    React.createElement("h1", null, "React"),
+    React.createElement("input", { type: "text" }, null),
+    React.createElement("p", null, new Date().toLocaleTimeString())
   );
 
   ReactDOM.render(element2, document.getElementById("container2"));
 }
 
-setInterval(setTimer,1000);
-</pre>
+setInterval(setTimer, 1000);
+```
 
 ### index.html
-<pre>
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;
-    &lt;meta charset="UTF-8" /&gt;
-    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge" /&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
-    &lt;script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin&gt;&lt;/script&gt;
-    &lt;script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin&gt;&lt;/script&gt;
-    &lt;title&gt;Document&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;div id="container1"&gt;&lt;/div&gt;
-    &lt;div id="container2"&gt;&lt;/div&gt;
-    &lt;script src="./index.js"&gt;&lt;/script&gt;
-  &lt;/body&gt;
-&lt;/html&gt;
-</pre>
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="container1"></div>
+    <div id="container2"></div>
+    <script src="./index.js"></script>
+  </body>
+</html>
+```
 
 ### Observation
 * Install `Live Server` vscode extension and open the index.html using the live server
