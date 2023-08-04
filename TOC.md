@@ -21,32 +21,32 @@
 * State management
 * UseState hook
 
-## Day6
+### Day6
 * Event handling 
 
-## Day7
+### Day7
 * Parent child communication
 * component hierarchy
 
-## Day8
+### Day8
 * Conditional Rendering
 
-## Day9
+### Day9
 * List rendering
 * Key prop when rendering lists
 
 
-## Day10
+### Day10
 * Styling Options
 * CSS module
 * Styled components
 
-## Day11
+### Day11
 * To do app (project)
 
-## Day12
+### Day12
 * Form handling with controlled inputs
 * Form handling with uncontrolled inputs
 
-## Day13
+### Day13
 * Managing side effects with useEffect
