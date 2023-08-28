@@ -4,6 +4,7 @@ Lazy loading in react is a technique that delays the loading of the components u
 
 ## How does it work?
 * Whenever we visit any website, it downloads the JavaScript bundle (chrome dev tools -> source -> static js)
+* By default the react code is bundled by webpack and a minified version is shipped to client's browser however it's not enough.
 * If it loads everything at once, the bundle size will be really huge and it will impact the performance
 * However if we use code splitting & lazy loading, it will break the bundle in chunks and load only what is required.
 
